@@ -1,12 +1,12 @@
 import type { BotState, Batch, OrderInput } from './vendor/makefun-bot.ts';
 
 const SOL = 1_000_000_000n;
-const MAX_OPEN = 5;
-const STOP = 0.8;
+const MAX_OPEN = 3;
+const STOP = 0.85;
 const TRAIL_ARM = 1.15;
 const TRAIL_GIVEBACK = 0.88;
 const PARTIAL_AT = 1.25;
-const TIME_STOP_SLOTS = 2400;
+const TIME_STOP_SLOTS = 1200;
 
 interface Track {
   entrySlot: number;
@@ -93,17 +93,17 @@ export function onBatch(state: BotState, _batch: Batch): OrderInput[] {
     if (curve.complete || finished.has(mint) || state.positions.has(mint)) continue;
     if (curve.created_slot === null) continue;
     const age = slot - curve.created_slot;
-    if (age < 4 || age > 30) continue;
-    if (curve.trades < 3) continue;
+    if (age < 10 || age > 30) continue;
+    if (curve.trades < 8) continue;
     const realSol = Number(curve.real_quote_reserves) / 1e9;
-    if (realSol < 5 || realSol > 45) continue;
+    if (realSol < 15 || realSol > 45) continue;
     candidates.push({ mint, real: realSol, trades: curve.trades });
   }
   candidates.sort((a, b) => b.trades - a.trades || b.real - a.real);
   for (const c of candidates) {
     if (open >= MAX_OPEN) break;
     if (orders.length >= 8) break;
-    const size = buySize(state, c.mint, 0.4);
+    const size = buySize(state, c.mint, 0.25);
     if (!size) continue;
     orders.push({ side: 'buy', mint: c.mint, quote_lamports: size, max_slippage_bps: 1200 });
     tracks.set(c.mint, { entrySlot: slot, peakRatio: 1, partialDone: false, adds: 0, lastAddRatio: 1 });
