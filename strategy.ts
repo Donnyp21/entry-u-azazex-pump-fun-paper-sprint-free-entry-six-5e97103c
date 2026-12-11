@@ -1,7 +1,7 @@
 import type { BotState, Batch, OrderInput } from './vendor/makefun-bot.ts';
 
 const SOL = 1_000_000_000n;
-const MAX_OPEN = 3;
+const MAX_OPEN = 5;
 const STOP = 0.85;
 const TRAIL_ARM = 1.15;
 const TRAIL_GIVEBACK = 0.88;
@@ -77,7 +77,7 @@ export function onBatch(state: BotState, _batch: Batch): OrderInput[] {
     }
     // pyramid add only into strength with deep real reserve
     if (t.adds < 3 && realSol >= 15 && ratio >= t.lastAddRatio * 1.25) {
-      const size = buySize(state, mint, 0.3);
+      const size = buySize(state, mint, 0.06);
       if (size) {
         orders.push({ side: 'buy', mint, quote_lamports: size, max_slippage_bps: 1200 });
         t.adds += 1;
@@ -103,7 +103,7 @@ export function onBatch(state: BotState, _batch: Batch): OrderInput[] {
   for (const c of candidates) {
     if (open >= MAX_OPEN) break;
     if (orders.length >= 8) break;
-    const size = buySize(state, c.mint, 0.25);
+    const size = buySize(state, c.mint, 0.06);
     if (!size) continue;
     orders.push({ side: 'buy', mint: c.mint, quote_lamports: size, max_slippage_bps: 1200 });
     tracks.set(c.mint, { entrySlot: slot, peakRatio: 1, partialDone: false, adds: 0, lastAddRatio: 1 });
