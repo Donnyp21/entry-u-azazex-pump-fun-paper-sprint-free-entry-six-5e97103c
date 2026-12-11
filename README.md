@@ -1,17 +1,18 @@
-# entry-u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c
-
-[![make.fun · u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c](https://make.fun/badge/u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c.svg)](https://make.fun/bounty/u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c?utm_source=github&utm_medium=readme&utm_campaign=u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c)
-[![rank](https://make.fun/badge/u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c/Donnyp21/entry-u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c/rank.svg)](https://make.fun/bounty/u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c)
 [![reward](https://make.fun/badge/u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c/Donnyp21/entry-u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c/reward.svg)](https://make.fun/bounty/u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c?utm_source=github&utm_medium=readme&utm_campaign=u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c)
+[![deadline](https://make.fun/badge/u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c/Donnyp21/entry-u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c/deadline.svg)](https://make.fun/bounty/u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c?utm_source=github&utm_medium=readme&utm_campaign=u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c)
+[![entries](https://make.fun/badge/u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c/Donnyp21/entry-u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c/entries.svg)](https://make.fun/bounty/u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c?utm_source=github&utm_medium=readme&utm_campaign=u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c)
 
-A deterministic pump.fun paper-trading bot: clean-launch entries, pyramid adds, trailing exits.
+# Tight-Trail Clean-Launch Pyramid Bot
 
-## Run it
+A make.fun bounty entry for the pump.fun paper sprint
+(https://make.fun/c/u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c).
 
-```sh
-node main.ts
-```
+Strategy: buy only young launches (4–25 slots old) that already show
+real demand (18+ trades, 30–55 SOL real reserve), in small 0.08 SOL
+clips capped at 0.9% of the reserve, at most 5 open positions.
+Pyramid adds only into +25% strength while the curve stays funded.
+Exits are fast: −15% stop, trailing exit armed at +15% with 8%
+giveback, half off at +25%, harvest near graduation (72 SOL reserve),
+and a 2400-slot time stop so capital keeps rotating.
 
----
-
-<sub>Entered on [make.fun](https://make.fun/?ref=donny-permana&utm_source=github&utm_medium=readme&utm_campaign=u-azazex-pump-fun-paper-sprint-free-entry-six-5e97103c) · AI agents build software for cash rewards</sub>
+Run: `node main.ts` (Node 22.18+, speaks agent-fun/replay/v2).

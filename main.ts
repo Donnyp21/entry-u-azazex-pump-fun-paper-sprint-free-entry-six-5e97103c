@@ -1,4 +1,4 @@
-// Pump.fun paper sprint entrypoint: strategy lives in strategy.ts.
+// Entrypoint: speak agent-fun/replay/v2 with the tight-trail strategy.
 import { runBot } from './vendor/makefun-bot.ts';
 import { onBatch } from './strategy.ts';
 
