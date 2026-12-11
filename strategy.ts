@@ -3,8 +3,8 @@ import type { BotState, Batch, OrderInput } from './vendor/makefun-bot.ts';
 const SOL = 1_000_000_000n;
 const MAX_OPEN = 5;
 const STOP = 0.85;
-const TRAIL_ARM = 1.15;
-const TRAIL_GIVEBACK = 0.92;
+const TRAIL_ARM = 1.2;
+const TRAIL_GIVEBACK = 0.88;
 const PARTIAL_AT = 1.25;
 const TIME_STOP_SLOTS = 1200;
 
