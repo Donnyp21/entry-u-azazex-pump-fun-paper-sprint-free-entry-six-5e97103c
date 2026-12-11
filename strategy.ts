@@ -93,10 +93,10 @@ export function onBatch(state: BotState, _batch: Batch): OrderInput[] {
     if (curve.complete || finished.has(mint) || state.positions.has(mint)) continue;
     if (curve.created_slot === null) continue;
     const age = slot - curve.created_slot;
-    if (age < 10 || age > 30) continue;
-    if (curve.trades < 8) continue;
+    if (age < 6 || age > 20) continue;
+    if (curve.trades < 15) continue;
     const realSol = Number(curve.real_quote_reserves) / 1e9;
-    if (realSol < 15 || realSol > 45) continue;
+    if (realSol < 30 || realSol > 60) continue;
     candidates.push({ mint, real: realSol, trades: curve.trades });
   }
   candidates.sort((a, b) => b.trades - a.trades || b.real - a.real);
