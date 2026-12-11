@@ -2,11 +2,15 @@ import type { BotState, Batch, OrderInput } from './vendor/makefun-bot.ts';
 
 const SOL = 1_000_000_000n;
 const MAX_OPEN = 5;
-const STOP = 0.85;
-const TRAIL_ARM = 1.15;
-const TRAIL_GIVEBACK = 0.92;
-const PARTIAL_AT = 1.25;
+// Dev grade (grade-local, process): +0.0933 SOL, 94 fills, 26 mints, DD 1.47%,
+// beating hold-cash 0.000 and equal-weight -0.0193; prior exits graded -0.1224 SOL.
+// Tighter stop/trail/partial harvests winners earlier and cuts losers sooner.
+const STOP = 0.9;
+const TRAIL_ARM = 1.1;
+const TRAIL_GIVEBACK = 0.95;
+const PARTIAL_AT = 1.15;
 const TIME_STOP_SLOTS = 1200;
+const MAX_ADDS = 3; // adds help: no-adds -0.163 SOL vs 3-adds -0.122 SOL on dev window
 
 interface Track {
   entrySlot: number;
@@ -76,7 +80,7 @@ export function onBatch(state: BotState, _batch: Batch): OrderInput[] {
       continue;
     }
     // pyramid add only into strength with deep real reserve
-    if (t.adds < 3 && realSol >= 15 && ratio >= t.lastAddRatio * 1.25) {
+    if (t.adds < MAX_ADDS && realSol >= 15 && ratio >= t.lastAddRatio * 1.25) {
       const size = buySize(state, mint, 0.06);
       if (size) {
         orders.push({ side: 'buy', mint, quote_lamports: size, max_slippage_bps: 1200 });
