@@ -4,7 +4,7 @@ const SOL = 1_000_000_000n;
 const MAX_OPEN = 5;
 const STOP = 0.85;
 const TRAIL_ARM = 1.15;
-const TRAIL_GIVEBACK = 0.88;
+const TRAIL_GIVEBACK = 0.92;
 const PARTIAL_AT = 1.25;
 const TIME_STOP_SLOTS = 1200;
 
@@ -93,8 +93,8 @@ export function onBatch(state: BotState, _batch: Batch): OrderInput[] {
     if (curve.complete || finished.has(mint) || state.positions.has(mint)) continue;
     if (curve.created_slot === null) continue;
     const age = slot - curve.created_slot;
-    if (age < 6 || age > 25) continue;
-    if (curve.trades < 15) continue;
+    if (age < 6 || age > 30) continue;
+    if (curve.trades < 12) continue;
     const realSol = Number(curve.real_quote_reserves) / 1e9;
     if (realSol < 30 || realSol > 60) continue;
     candidates.push({ mint, real: realSol, trades: curve.trades });
@@ -103,7 +103,7 @@ export function onBatch(state: BotState, _batch: Batch): OrderInput[] {
   for (const c of candidates) {
     if (open >= MAX_OPEN) break;
     if (orders.length >= 8) break;
-    const size = buySize(state, c.mint, 0.06);
+    const size = buySize(state, c.mint, 0.08);
     if (!size) continue;
     orders.push({ side: 'buy', mint: c.mint, quote_lamports: size, max_slippage_bps: 1200 });
     tracks.set(c.mint, { entrySlot: slot, peakRatio: 1, partialDone: false, adds: 0, lastAddRatio: 1 });
