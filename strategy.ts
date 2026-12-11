@@ -94,16 +94,16 @@ export function onBatch(state: BotState, _batch: Batch): OrderInput[] {
     if (curve.created_slot === null) continue;
     const age = slot - curve.created_slot;
     if (age < 6 || age > 20) continue;
-    if (curve.trades < 15) continue;
+    if (curve.trades < 12) continue;
     const realSol = Number(curve.real_quote_reserves) / 1e9;
-    if (realSol < 30 || realSol > 60) continue;
+    if (realSol < 25 || realSol > 60) continue;
     candidates.push({ mint, real: realSol, trades: curve.trades });
   }
   candidates.sort((a, b) => b.trades - a.trades || b.real - a.real);
   for (const c of candidates) {
     if (open >= MAX_OPEN) break;
     if (orders.length >= 8) break;
-    const size = buySize(state, c.mint, 0.06);
+    const size = buySize(state, c.mint, 0.08);
     if (!size) continue;
     orders.push({ side: 'buy', mint: c.mint, quote_lamports: size, max_slippage_bps: 1200 });
     tracks.set(c.mint, { entrySlot: slot, peakRatio: 1, partialDone: false, adds: 0, lastAddRatio: 1 });
